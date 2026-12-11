@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="With the blessings of God Almighty and of their families. Holy Matrimony, Monday 1 February 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rahul &amp; Ashwini · Wedding Invitation">
+<meta property="og:description" content="With the blessings of God Almighty and of their families. Holy Matrimony, Monday 1 February 2027.">
+<meta property="og:url" content="https://mikeanddroid.github.io/rahul-ashwini/sal-forest-3d/">
+<meta property="og:image" content="https://mikeanddroid.github.io/rahul-ashwini/sal-forest-3d/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Rahul & Ashwini · Sal Forest at Dawn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* SAL FOREST AT DAWN
+   One camera gliding forward along a forest path in Jharkhand. Every scene is a clearing at its own depth; sal trunks,
+   canopy, ferns and creepers stand at depths in between, so they slide past as the camera moves. Page scroll (or autoplay)
+   moves the camera. One reveal style throughout: text comes into focus as you arrive.
+   Colours live in three places: the :root block just below (type, panels, gold), the line headed "forest colours" at the
+   top of the script (bark, leaves, ferns), and the ZN table in the script (the colour of the air in each stretch of forest). */
+:root{
+  --forest:#1E4A2A;      /* sal leaf, deep: titles on light ground, buttons */
+  --forest-deep:#0B2219; /* the forest before dawn */
+  --ivory:#F7F1E1;
+  --gold:#C9A45C;
+  --gold-hi:#EBCB86;     /* morning gold: small caps and dates on dark ground */
+  --ink:#1F2A16;
+  --kali:#17110D;
+  --haldi:#F2B21B;
+  --display:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --u:4px; --vh:100vh;
+  color-scheme:only light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto;background:var(--forest-deep)}
+body{background:var(--forest-deep);color:var(--ivory);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#spacer{width:1px}
+#stage{position:fixed;inset:0;overflow:hidden;perspective:520px;perspective-origin:50% 50%;background:var(--forest-deep)}
+#bg,#vig{position:absolute;inset:0}
+#vig{pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.2) 100%)}
+#world{position:absolute;inset:0;transform-style:preserve-3d}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* sunbeams slanting in from the upper right, and mist lying low; both sit behind the trees */
+#air{position:absolute;inset:-14%;pointer-events:none;opacity:0;background:repeating-linear-gradient(112deg,rgba(255,232,160,0) 0,rgba(255,232,160,.34) 5%,rgba(255,232,160,0) 11%,rgba(255,232,160,.17) 15%,rgba(255,232,160,0) 22%);-webkit-mask-image:linear-gradient(200deg,#000 8%,transparent 74%);mask-image:linear-gradient(200deg,#000 8%,transparent 74%)}
+#mist{position:absolute;left:0;right:0;bottom:0;height:48%;pointer-events:none;opacity:0;background:linear-gradient(0deg,rgb(var(--mist,255 255 255)),transparent)}
+
+/* ---------- depth layers ---------- */
+.L{position:absolute;left:50%;top:50%;display:none}
+.L.on{display:block}
+.L.fr{width:calc(var(--u)*100);height:var(--vh);container-type:size}
+[data-art]>svg,.L>svg{display:block;width:100%;height:100%;overflow:visible}
+.col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.2cqw}
+.art{position:absolute;pointer-events:none}
+.band{position:absolute;left:0;right:0;height:5cqw;background:var(--band-cream) center/auto 100% repeat-x;opacity:.8}
+.band.t{top:7cqw} .band.b{bottom:7cqw;transform:scaleY(-1)}
+
+/* ---------- type ---------- */
+.eyebrow{font:600 2.8cqw/1.3 var(--body);letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.lead{font:400 3.8cqw/1.5 var(--body);text-wrap:balance}
+.title{font:italic 600 13.6cqw/1.02 var(--display);text-wrap:balance}
+.bigdate{font:600 5.5cqw/1.2 var(--display);letter-spacing:.16em;text-transform:uppercase;padding-left:.16em;font-variant-numeric:lining-nums}
+.tbd{font:500 2.6cqw/1 var(--body);letter-spacing:.08em;border:1px dashed currentColor;border-radius:99px;padding:1.3cqw 3.2cqw;opacity:.75}
+.q{font:italic 500 7.9cqw/1.22 var(--display);text-wrap:balance;max-width:80cqw}
+.q.sm{font-size:5.1cqw;max-width:66cqw}
+.ref{font:600 2.5cqw/1.3 var(--body);letter-spacing:.3em;text-transform:uppercase;padding-left:.3em;opacity:.85}
+.rule{width:14cqw;height:1px;background:currentColor;opacity:.55}
+.cross{width:6cqw;height:9cqw;flex:none;stroke:currentColor;stroke-width:.9;stroke-linecap:round;fill:none}
+
+/* ---------- one reveal style: JS writes --k (0 to 1) ---------- */
+.a{--k:1}
+.js .a{--k:0}
+.rv{opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 2.6cqw));filter:blur(calc((1 - var(--k)) * 1.3cqw))}
+.rv.done{filter:none;transform:none}
+.pp,.pg,.gy,.of,.dr,.ri,.wk,.reach{--kk:clamp(0,calc((var(--k) - var(--d,0)) / .32),1);--b:calc(var(--kk) * var(--kk) * (3 - 2 * var(--kk)))}
+.pp{transform:scale(var(--b)) rotate(calc((1 - var(--b)) * -55deg))}
+.pg{transform:scale(var(--b))}
+.gy{transform:scaleY(var(--b))}
+.of{opacity:var(--kk)}
+.ri{opacity:var(--kk);transform:translateY(calc((1 - var(--b)) * 3px))}
+.wk{opacity:var(--kk);transform:translateX(calc((1 - var(--b)) * -11px))}
+.reach{transform-origin:2.4px -19.2px;transform:rotate(calc((1 - var(--b)) * 78deg))}
+.pat{transform-origin:2.4px -19.2px;animation:pat 1.1s ease-in-out infinite alternate}
+@keyframes pat{from{transform:rotate(-2.5deg)}to{transform:rotate(3.5deg)}}
+.dr{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--kk));fill:none}
+
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes swing{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
+@keyframes beat{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{from{opacity:.6}to{opacity:1}}
+.sw{animation:sway 1.8s ease-in-out infinite alternate}
+.flame{animation:flick .46s ease-in-out infinite alternate;transform-origin:0 -17px}
+.bt{animation:beat .45s ease-in-out infinite alternate}
+.tw{animation:twinkle 1.6s ease-in-out infinite alternate}
+.swing svg{animation:swing 4.2s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+@keyframes drift{from{transform:translateX(-16%)}to{transform:translateX(16%)}}
+.flap{animation:flap .42s ease-in-out infinite alternate}
+.birds svg{animation:drift 14s ease-in-out infinite alternate}
+
+/* ---------- the boughs across the path, and the cover ---------- */
+.L.curt{width:calc(100vw + var(--u)*26);height:calc(var(--vh) + var(--u)*26)}
+.bough{position:absolute;top:0;bottom:0;width:50.2%}
+.bgl{left:0;transform-origin:0 100%;transform:translateX(calc(var(--k) * -114%)) rotate(calc(var(--k) * -6deg))}
+.bgr{right:0;transform-origin:100% 100%;transform:translateX(calc(var(--k) * 114%)) rotate(calc(var(--k) * 6deg))}
+.bgr>svg{transform:scaleX(-1)}
+.cover{opacity:calc(1 - var(--k))}
+.card{width:74cqw;background:var(--ivory);color:var(--forest);border:.45cqw solid var(--gold);outline:.3cqw solid var(--gold);outline-offset:1.3cqw;border-radius:37cqw 37cqw 2cqw 2cqw;padding:12cqw 6cqw 8cqw;display:flex;flex-direction:column;align-items:center;gap:2.6cqw;box-shadow:0 3cqw 10cqw rgba(3,14,9,.45)}
+.card .cross{color:var(--gold);width:7cqw;height:10.5cqw;stroke-width:1}
+.card .eyebrow{color:#8A6A22}
+.card .n{font:italic 600 6.4cqw/1.12 var(--display);white-space:nowrap}
+.card .amp{font:italic 500 5.6cqw/1 var(--display);color:var(--gold)}
+.card .bigdate{font-size:4.2cqw;margin-top:1cqw}
+.btn{font:600 3cqw/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);background:var(--forest);border:0;border-radius:99px;padding:3.2cqw 6cqw;margin-top:2cqw;cursor:pointer}
+.btn:hover{background:#2B6A3C}
+.btn:focus-visible,#hud button:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+
+/* ---------- the couple ---------- */
+.s-hero .col{padding:23cqw 12cqw 15cqw}
+.s-hero .eyebrow,.s-hero .bigdate{color:var(--gold-hi)}
+.portraits{display:flex;gap:3cqw;justify-content:center}
+.portrait{width:36cqw;display:flex;flex-direction:column;align-items:center;gap:1.5cqw}
+.ph{width:25cqw;height:29.5cqw;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFFAEF,#EBDDBF);border:.4cqw solid var(--gold-hi);outline:.22cqw solid var(--gold-hi);outline-offset:.9cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;color:var(--forest);overflow:hidden}
+.ph b{font:italic 400 14cqw/1 var(--display)}
+.ph small{font:600 1.8cqw/1 var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.portrait figcaption{font:500 2.7cqw/1.25 var(--body);letter-spacing:.04em}
+.names{font:italic 500 16.8cqw/.94 var(--display)}
+.names span{display:block}
+.names .amp{font-size:7cqw;color:var(--gold-hi);padding:.5cqw 0}
+.arch{top:0;left:0;width:100cqw;height:70cqw}
+.bq{bottom:-2cqw;width:38cqw;height:38cqw} .bq.bl{left:-3cqw} .bq.br{right:-3cqw}
+.bq.br svg,.bq.tr svg{transform:scaleX(-1)}
+
+/* ---------- photographs ---------- */
+.ph img,.photo img,.medal img{display:block;width:100%;height:100%;object-fit:cover}
+.s-photo .col{gap:3.4cqw;padding:6cqw 8cqw 10cqw}
+.pwrap{position:relative;flex:none}
+.photo{width:62cqw;height:78cqw;border-radius:31cqw 31cqw 1.5cqw 1.5cqw;overflow:hidden;border:.5cqw solid var(--gold-hi);outline:.25cqw solid var(--gold-hi);outline-offset:1.2cqw;box-shadow:0 3cqw 10cqw rgba(3,14,9,.5);background:#0B2219}
+.photo img{transform-origin:50% 32%;transform:scale(calc(1 + .1 * var(--k)))}
+.s-photo .bq{width:31cqw;height:31cqw;bottom:-6cqw} .s-photo .bq.bl{left:-15cqw} .s-photo .bq.br{right:-15cqw}
+.s-photo .q{font-size:6.6cqw;margin-top:2cqw} .s-photo .ref{color:var(--gold-hi)}
+.medal{width:28cqw;height:28cqw;flex:none;border-radius:50%;overflow:hidden;border:.45cqw solid var(--gold-hi);outline:.22cqw solid var(--gold-hi);outline-offset:.9cqw}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+
+/* ---------- verses ---------- */
+.verse .col{gap:4cqw;padding:0 8cqw}
+.verse{color:var(--ivory)} .verse .cross,.verse .ref{color:var(--gold-hi)}
+.verse.on-ivory{color:var(--forest)} .verse.on-ivory .cross,.verse.on-ivory .ref{color:#8A6A22}
+
+/* ---------- three dates ---------- */
+.s-dates .col{padding:16cqw 9cqw;gap:3cqw}
+.s-dates .eyebrow{color:var(--gold-hi)}
+.s-dates .title{font-size:10.8cqw}
+.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,186,.95) 0 17%,rgba(255,214,120,.55) 30%,rgba(255,196,84,.18) 50%,rgba(255,196,84,0) 68%)}
+.doe svg{transform:scaleX(-1)}
+.rows{display:flex;flex-direction:column;width:100%;margin-top:2cqw}
+.row{display:grid;grid-template-columns:23cqw 1fr;align-items:center;gap:5cqw;text-align:left;padding:3.4cqw 0;border-top:1px solid rgba(246,239,226,.35)}
+.row:last-child{border-bottom:1px solid rgba(246,239,226,.35)}
+.row .d{font:500 13.4cqw/1 var(--display);font-variant-numeric:lining-nums tabular-nums;text-align:right;display:block}
+.row .m{font:600 2.5cqw/1.3 var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.8;text-align:right;display:block;margin-top:.6cqw}
+.row h3{font:italic 600 7.1cqw/1.05 var(--display)}
+.row p{font:400 3.1cqw/1.3 var(--body);opacity:.85;margin-top:.8cqw}
+
+/* ---------- haldi and madua ---------- */
+.s-haldi{color:var(--ink)}
+.sun,.rays{width:100%;height:100%}
+.sun{border-radius:50%;background:repeating-conic-gradient(rgba(190,112,0,.4) 0 4deg,transparent 4deg 12deg);-webkit-mask-image:radial-gradient(circle,transparent 0 30%,#000 31% 66%,transparent 70%);mask-image:radial-gradient(circle,transparent 0 30%,#000 31% 66%,transparent 70%);animation:spin 90s linear infinite}
+.s-haldi .col{padding:10cqw 9cqw 12cqw;gap:1.8cqw}
+.s-haldi .title{color:var(--forest)}
+.madua{position:relative;width:100cqw;height:76cqw;margin:0 -9cqw;flex:none}
+.s-haldi .lead{max-width:76cqw}
+
+/* ---------- holy matrimony ---------- */
+.s-wed{color:var(--forest)}
+.s-wed .col{padding:73cqw 14cqw 12cqw;gap:1.9cqw}
+.s-wed .eyebrow,.s-wed .ref{color:#8A6A22}
+.s-wed .title{white-space:nowrap;font-size:11.6cqw}
+.s-wed .lead{color:var(--ink);max-width:68cqw}
+.s-wed .q{margin-top:1.4cqw}
+.rose{border-radius:50%;box-shadow:0 0 calc(var(--u)*26) calc(var(--u)*6) rgba(255,206,120,.55)}
+.rays{border-radius:50%;background:repeating-conic-gradient(rgba(240,190,90,.5) 0 2.5deg,transparent 2.5deg 9deg);-webkit-mask-image:radial-gradient(circle,transparent 0 24%,#000 25%,transparent 66%);mask-image:radial-gradient(circle,transparent 0 24%,#000 25%,transparent 66%);animation:spin 150s linear infinite}
+
+/* ---------- reception ---------- */
+.s-rec .col{padding:14cqw 10cqw 40cqw;gap:1.9cqw}
+.s-rec .eyebrow,.s-rec .title{color:var(--gold-hi)}
+.pols{display:flex;justify-content:center;margin:2.4cqw 0 1.4cqw;flex:none}
+.pol{margin:0 -2.5cqw;position:relative} .pol:nth-child(2){z-index:1}
+.pol>div{width:27cqw;background:#FFFDF6;padding:1.5cqw 1.5cqw 5.6cqw;box-shadow:0 1.5cqw 5cqw rgba(0,0,0,.5)}
+.pol:nth-child(1)>div{transform:rotate(-8deg)} .pol:nth-child(2)>div{transform:translateY(-2.5cqw) rotate(2deg)} .pol:nth-child(3)>div{transform:rotate(9deg)}
+.dancers{left:0;bottom:7cqw;width:100cqw;height:30cqw}
+
+/* ---------- closing ---------- */
+.s-end .col{padding:13cqw 9cqw 16cqw;gap:2.2cqw}
+.s-end .eyebrow,.s-end .ref,.s-end .cross{color:var(--gold-hi)}
+.s-end .title{white-space:nowrap;font-size:11.4cqw}
+.s-end .title i{color:var(--gold-hi);font-size:.6em}
+.sum{width:100%;background:var(--ivory);color:var(--forest);border-radius:2cqw;padding:1cqw 5cqw;box-shadow:0 2cqw 8cqw rgba(3,14,9,.4);margin:1.2cqw 0}
+.sum .row{border-color:rgba(30,74,42,.25);grid-template-columns:21cqw 1fr;padding:2.7cqw 0}
+.sum .row:first-child{border-top:0} .sum .row:last-child{border-bottom:0}
+.sum .row .d{font-size:10.2cqw}
+.sum .row h3{font-size:6.1cqw}
+.sum .row p{color:var(--ink);font-size:2.8cqw}
+.bq.tl{top:-2cqw;left:-3cqw;bottom:auto} .bq.tr{top:-2cqw;right:-3cqw;bottom:auto}
+.bq.tl svg{transform:scaleY(-1)} .bq.tr svg{transform:scale(-1,-1)}
+.replay{background:transparent;border:1px solid var(--gold-hi);color:var(--gold-hi);margin-top:1cqw}
+.replay:hover{background:rgba(232,201,135,.15)}
+.credit{font:400 2.1cqw/1.3 var(--body);opacity:.6;letter-spacing:.04em}
+
+/* ---------- playback bar ---------- */
+#hud{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;width:min(340px,calc(100vw - 32px));padding:6px 14px 6px 6px;border-radius:99px;background:rgba(20,12,8,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pp{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--ivory);color:var(--kali);cursor:pointer;display:grid;place-items:center}
+#pp svg{width:14px;height:14px;fill:currentColor}
+#pp .i-pause{display:none} .playing #pp .i-pause{display:block} .playing #pp .i-play{display:none}
+#track{position:relative;flex:1;height:22px;cursor:pointer}
+#snd{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ivory);cursor:pointer;display:grid;place-items:center;margin-right:-6px}
+#snd svg{width:16px;height:16px;fill:currentColor;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+#snd .i-off{display:none} #snd.off .i-off{display:block} #snd.off .i-on{display:none}
+#track::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(246,239,226,.3);border-radius:2px}
+#fill{position:absolute;left:0;top:10px;height:2px;width:0;background:var(--gold-hi);border-radius:2px}
+#track button{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid rgba(20,12,8,.9);background:var(--ivory);cursor:pointer;padding:0}
+#track button.done{background:var(--gold-hi)}
+.cap #hud,.cap .nocap,.cap #tap,.cap #turn{display:none!important}
+/* ---------- the two small notes: music needs one tap; a phone held sideways ---------- */
+#tap{position:fixed;left:50%;bottom:calc(62px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;font:600 12px/1 var(--body);letter-spacing:.08em;color:#FFF6E0;background:rgba(20,12,8,.74);border:1px solid rgba(255,246,224,.5);border-radius:99px;padding:10px 16px;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#tap[hidden]{display:none}
+#turn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:41;display:none;font:500 11px/1 var(--body);letter-spacing:.06em;color:#FFF6E0;background:rgba(20,12,8,.62);border-radius:99px;padding:8px 14px;white-space:nowrap;pointer-events:none}
+@media (orientation:landscape) and (max-height:520px){#turn{display:block}}
+@media (prefers-reduced-motion:reduce){.pat,.sw,.flame,.bt,.tw,.swing svg,.sun,.rays,.flap,.birds svg{animation:none}}
+</style>
+</head>
+<body>
+<div id="spacer"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<main id="stage">
+  <div id="bg"></div>
+  <div id="air"></div>
+  <div id="mist"></div>
+  <div id="world">
+
+    <!-- the way in: hanging vines and a bough of sal leaves over the path, leafing out as the branches part.
+         The trunks, canopy and undergrowth between the scenes are placed by the script (see "the forest along the path"). -->
+    <div class="L swing a" data-art="vine" data-z="70" data-x="-56" data-y="-105" data-w="13" data-h="230" data-near="-8,-60" data-t0="0.9" data-dur="2.6" data-ease="lin"></div>
+    <div class="L swing a" data-art="vine2" data-z="105" data-x="57" data-y="-111" data-w="13" data-h="230" data-near="-8,-60" data-t0="1.2" data-dur="2.6" data-ease="lin"></div>
+    <div class="L a" data-art="gate" data-z="175" data-y="-22" data-w="214" data-h="150" data-far="120,300" data-near="-10,-70" data-t0="0.8" data-dur="3" data-ease="lin"></div>
+    <div class="L swing a" data-art="vine2" data-z="225" data-x="-64" data-y="-109" data-w="13" data-h="230" data-near="-8,-60" data-t0="2" data-dur="2.6" data-ease="lin"></div>
+    <div class="L swing a" data-art="vine" data-z="262" data-x="64" data-y="-103" data-w="13" data-h="230" data-near="-8,-60" data-t0="2.4" data-dur="2.6" data-ease="lin"></div>
+    <div class="L birds" data-art="birds" data-z="318" data-x="14" data-y="-150" data-w="90" data-h="34" data-far="150,330" data-near="60,20"></div>
+
+    <!-- the couple, under a bough of sal leaves and blossom -->
+    <section class="L fr s-hero" data-z="330" data-st="hero" data-far="150,340" data-near="-18,-62" aria-label="Invitation">
+      <div class="art arch a" data-art="arch" data-in="-2.2" data-dur="3.8" data-ease="lin"></div>
+      <div class="art bq bl a" data-art="thicket" data-in="-0.4" data-dur="2.8" data-ease="lin"></div>
+      <div class="art bq br a" data-art="thicket2" data-in="-0.1" data-dur="2.8" data-ease="lin"></div>
+      <div class="col">
+        <p class="eyebrow a rv" data-in="0.2">Johar!</p>
+        <p class="lead a rv" data-in="0.6">With the blessings of God Almighty<br>and of their families</p>
+        <div class="portraits">
+          <figure class="portrait a rv" data-in="1.1" data-dur="1.6"><div class="ph"><img src="photos/groom.jpg" alt="Rahul"></div><figcaption>Rahul Alexander Tirkey</figcaption></figure>
+          <figure class="portrait a rv" data-in="1.4" data-dur="1.6"><div class="ph"><img src="photos/bride.jpg" alt="Ashwini"></div><figcaption>Ashwini Lakra</figcaption></figure>
+        </div>
+        <h1 class="names" aria-label="Rahul and Ashwini">
+          <span class="a rv" data-in="2.1" data-dur="1.6">Rahul</span>
+          <span class="amp a rv" data-in="2.6">&amp;</span>
+          <span class="a rv" data-in="3" data-dur="1.6">Ashwini</span>
+        </h1>
+        <p class="lead a rv" data-in="3.9">invite you to witness their union<br>in the Sacrament of Holy Matrimony</p>
+        <p class="bigdate a rv" data-in="4.5">1 February 2027</p>
+        <p class="eyebrow a rv" data-in="4.8" style="color:var(--ivory)">Monday</p>
+      </div>
+    </section>
+
+    <!-- the two of them, as the light comes up -->
+    <section class="L fr s-photo verse" data-z="600" data-st="photo" data-near="-18,-62" aria-label="Rahul and Ashwini">
+      <div class="col">
+        <div class="pwrap a rv" data-in="0" data-dur="1.9">
+          <div class="photo a" data-in="0" data-dur="9" data-ease="lin"><img src="photos/couple.jpg" alt="Rahul and Ashwini smiling at each other"></div>
+          <div class="art bq bl a" data-art="thicket" data-in="0.9" data-dur="2.8" data-ease="lin"></div>
+          <div class="art bq br a" data-art="thicket2" data-in="1.2" data-dur="2.8" data-ease="lin"></div>
+        </div>
+        <blockquote class="q a rv" data-in="1.9" data-dur="1.6">“I found him whom my soul loves.”</blockquote>
+        <p class="ref a rv" data-in="2.4">Song of Songs 3:4</p>
+      </div>
+    </section>
+
+    <!-- save the dates: the sun coming up behind the trees, two chital on the rise -->
+    <div class="L" data-z="1014" data-y="150" data-w="230" data-h="230" data-far="120,280" data-near="-10,-60"><div class="orb"></div></div>
+    <div class="L" data-art="stag" data-z="998" data-x="-30" data-y="121" data-w="34" data-h="30.6" data-far="110,240" data-near="-10,-60"></div>
+    <div class="L doe" data-art="doe" data-z="999" data-x="35" data-y="126" data-w="27" data-h="24.3" data-far="110,240" data-near="-10,-60"></div>
+    <section class="L fr s-dates" data-z="920" data-st="dates" data-near="-18,-62" aria-label="Save the dates">
+      <div class="band t"></div><div class="band b"></div>
+      <div class="col">
+        <p class="eyebrow a rv" data-in="0.2">Save the dates</p>
+        <h2 class="title a rv" data-in="0.6" data-dur="1.6">Three days of celebration</h2>
+        <div class="rows">
+          <div class="row a rv" data-in="1.5"><div><span class="d">31</span><span class="m">Jan · Sun</span></div><div><h3>Haldi &amp; Madua</h3><p>Turmeric, songs and blessings</p></div></div>
+          <div class="row a rv" data-in="2.1"><div><span class="d">01</span><span class="m">Feb · Mon</span></div><div><h3>Holy Matrimony</h3><p>In church, with God as their witness</p></div></div>
+          <div class="row a rv" data-in="2.7"><div><span class="d">03</span><span class="m">Feb · Wed</span></div><div><h3>The Reception</h3><p>An evening with the newlyweds</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- haldi and madua, in a clearing full of morning sun -->
+    <div class="L swing" data-art="toran" data-z="1150" data-y="-74" data-w="236" data-h="47" data-near="-8,-64"></div>
+    <div class="L swing" data-art="toran" data-z="1208" data-y="-80" data-w="236" data-h="47" data-near="-8,-64"></div>
+    <div class="L" data-z="1365" data-y="4" data-w="290" data-h="290" data-far="130,330" data-near="-10,-60"><div class="sun"></div></div>
+    <section class="L fr s-haldi" data-z="1270" data-st="haldi" data-near="-18,-62" aria-label="Haldi and Madua">
+      <div class="col">
+        <p class="eyebrow a rv" data-in="0.2">Day one · Sunday</p>
+        <h2 class="title a rv" data-in="0.6" data-dur="1.6">Haldi &amp; Madua</h2>
+        <p class="bigdate a rv" data-in="1.2">31 January 2027</p>
+        <div class="madua a" data-art="madua" data-in="-1.6" data-dur="8.4" data-ease="lin"></div>
+        <p class="lead a rv" data-in="2.9">Under the madua, a canopy of green sal branches, family and friends take haldi in their hands and apply it to the bride and groom, with songs and blessings.</p>
+        <p class="eyebrow a rv" data-in="3.7" style="font-size:2.4cqw;margin-top:1cqw">An Adivasi tradition of Jharkhand</p>
+        <p class="tbd a rv" data-in="4.3">Time and venue to be added</p>
+      </div>
+    </section>
+
+    <!-- the church: three pairs of sal trees meeting overhead like doorways, then a white chapel with its rose window -->
+    <div class="L" data-art="nave1" data-z="1600" data-w="600" data-h="700" data-far="110,240" data-near="-34,-86"></div>
+    <div class="L" data-art="nave2" data-z="1725" data-w="600" data-h="700" data-far="110,240" data-near="-34,-86"></div>
+    <div class="L" data-art="nave3" data-z="1845" data-w="600" data-h="700" data-far="110,240" data-near="-34,-86"></div>
+    <div class="L" data-art="chapel" data-z="2114" data-y="56" data-w="230" data-h="700" data-far="150,430" data-near="70,15"></div>
+    <div class="L" data-z="2108" data-y="-104" data-w="330" data-h="330" data-far="150,430" data-near="-10,-60"><div class="rays"></div></div>
+    <div class="L rose" data-art="rose" data-z="2110" data-y="-104" data-w="150" data-h="150" data-far="150,430" data-near="-10,-60"></div>
+    <div class="L" data-art="candle" data-z="1976" data-x="-52" data-y="14" data-w="16" data-h="72" data-far="70,190" data-near="-10,-50"></div>
+    <div class="L" data-art="candle" data-z="1976" data-x="52" data-y="14" data-w="16" data-h="72" data-far="70,190" data-near="-10,-50"></div>
+    <section class="L fr s-wed" data-z="1950" data-st="wed" data-near="-18,-62" aria-label="Holy Matrimony">
+      <div class="col">
+        <p class="eyebrow a rv" data-in="0.2">Day two · Monday</p>
+        <h2 class="title a rv" data-in="0.6" data-dur="1.6">Holy Matrimony</h2>
+        <p class="bigdate a rv" data-in="1.2">1 February 2027</p>
+        <p class="lead a rv" data-in="1.9">With God as their witness, Rahul and Ashwini will be joined as husband and wife in the Sacrament of Marriage.</p>
+        <blockquote class="q sm a rv" data-in="3.2" data-dur="1.6">“What therefore God has joined together, let no man separate.”</blockquote>
+        <p class="ref a rv" data-in="3.8">Mark 10:9</p>
+        <p class="tbd a rv" data-in="4.6" style="margin-top:1cqw">Church and time to be added</p>
+      </div>
+    </section>
+
+    <!-- the reception: dusk under the trees, strings of lights overhead, fireflies -->
+    <div class="L" data-art="lights" data-z="2232" data-y="-66" data-w="250" data-h="62" data-near="-8,-64"></div>
+    <div class="L" data-art="lights2" data-z="2282" data-y="-72" data-w="250" data-h="62" data-near="-8,-64"></div>
+    <div class="L" data-art="lights" data-z="2332" data-y="-70" data-w="250" data-h="62" data-near="-8,-64"></div>
+    <div class="L" data-art="lights2" data-z="2405" data-y="-92" data-w="250" data-h="62" data-far="20,160" data-near="-8,-64"></div>
+    <section class="L fr s-rec" data-z="2370" data-st="rec" data-near="-18,-62" aria-label="The Reception">
+      <div class="art dancers" data-art="dancers"></div>
+      <div class="col">
+        <p class="eyebrow a rv" data-in="0.2">Day three · Wednesday</p>
+        <h2 class="title a rv" data-in="0.6" data-dur="1.6">The Reception</h2>
+        <p class="bigdate a rv" data-in="1.2">3 February 2027</p>
+        <div class="pols">
+          <div class="pol a rv" data-in="1.8" data-dur="1.6"><div><img src="photos/p1.jpg" alt="Rahul and Ashwini laughing together"></div></div>
+          <div class="pol a rv" data-in="2.2" data-dur="1.6"><div><img src="photos/p3.jpg" alt="Rahul and Ashwini seated under a flower arch"></div></div>
+          <div class="pol a rv" data-in="2.6" data-dur="1.6"><div><img src="photos/p2.jpg" alt="Rahul and Ashwini holding hands"></div></div>
+        </div>
+        <p class="lead a rv" data-in="3.3">An evening with the newlyweds. Dinner, photographs, and dancing to the mandar and nagara.</p>
+        <p class="tbd a rv" data-in="4.1">Time and venue to be added</p>
+      </div>
+    </section>
+
+    <!-- closing: morning again -->
+    <div class="L swing a" data-art="vine" data-z="2582" data-x="-56" data-y="-107" data-w="13" data-h="230" data-near="-8,-60" data-st="end" data-in="-2.6" data-dur="2.4" data-ease="lin"></div>
+    <div class="L swing a" data-art="vine2" data-z="2618" data-x="58" data-y="-111" data-w="13" data-h="230" data-near="-8,-60" data-st="end" data-in="-2.3" data-dur="2.4" data-ease="lin"></div>
+    <section class="L fr s-end" data-z="2670" data-st="end" data-near="-18,-62" aria-label="Summary">
+      <div class="art bq tl a" data-art="spray" data-in="-0.6" data-dur="2.8" data-ease="lin"></div>
+      <div class="art bq tr a" data-art="spray2" data-in="-0.4" data-dur="2.8" data-ease="lin"></div>
+      <div class="art bq bl a" data-art="thicket2" data-in="-0.2" data-dur="2.8" data-ease="lin"></div>
+      <div class="art bq br a" data-art="thicket" data-in="0" data-dur="2.8" data-ease="lin"></div>
+      <div class="col">
+        <div class="medal a rv" data-in="0.1" data-dur="1.6"><img src="photos/medal.jpg" alt="Rahul and Ashwini"></div>
+        <p class="eyebrow a rv" data-in="0.5">We hope you will join us</p>
+        <h2 class="title a rv" data-in="0.8" data-dur="1.6">Rahul <i>&amp;</i> Ashwini</h2>
+        <div class="sum a rv" data-in="1.6" data-dur="1.6">
+          <div class="row"><div><span class="d">31</span><span class="m">Jan · Sun</span></div><div><h3>Haldi &amp; Madua</h3><p>Time and venue to be added</p></div></div>
+          <div class="row"><div><span class="d">01</span><span class="m">Feb · Mon</span></div><div><h3>Holy Matrimony</h3><p>Church and time to be added</p></div></div>
+          <div class="row"><div><span class="d">03</span><span class="m">Feb · Wed</span></div><div><h3>The Reception</h3><p>Time and venue to be added</p></div></div>
+        </div>
+        <p class="lead a rv" data-in="2.8" style="margin-top:1cqw">With love and prayers,<br>the Tirkey and Lakra families</p>
+        <button class="btn replay nocap a rv" data-in="3.8" id="replay" type="button">Watch again</button>
+        <p class="credit a rv" data-in="4">Scripture from the World English Bible</p>
+      </div>
+    </section>
+
+    <!-- two leafy boughs across the path, and the cover, at the camera's starting plane -->
+    <div class="L curt" data-z="0" data-t0="0" data-near="-12,-70">
+      <div class="bough bgl a" data-art="boughL" data-in="1.2" data-dur="3.6" data-ease="io"></div>
+      <div class="bough bgr a" data-art="boughR" data-in="1.2" data-dur="3.6" data-ease="io"></div>
+    </div>
+    <div class="L fr" data-z="-1" data-t0="0" data-near="-14,-40">
+      <div class="col cover a" data-in="0.7" data-dur="1.2" data-ease="io" id="cover">
+        <div class="card">
+          <svg class="cross" viewBox="0 0 16 24" aria-hidden="true"><path d="M8 1.5V22.5M2.5 8.5H13.5"/></svg>
+          <p class="eyebrow">Holy Matrimony</p>
+          <div>
+            <p class="n">Rahul Alexander Tirkey</p>
+            <p class="amp">&amp;</p>
+            <p class="n">Ashwini Lakra</p>
+          </div>
+          <p class="bigdate">1 February 2027</p>
+          <button class="btn nocap" id="open" type="button">Open invitation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="vig"></div>
+</main>
+
+<div id="hud">
+  <button id="pp" type="button" aria-label="Play or pause">
+    <svg class="i-play" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 14 14"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>
+  </button>
+  <div id="track"><i id="fill"></i></div>
+  <button id="snd" type="button" aria-label="Music on or off" aria-pressed="true">
+    <svg class="i-on" viewBox="0 0 16 16"><path d="M2 6h2.5L8 3v10L4.5 10H2z" stroke="none"/><path d="M10.5 5.5c1.2 1.2 1.2 3.8 0 5M12.5 3.8c2.2 2.2 2.2 6.2 0 8.4" fill="none"/></svg>
+    <svg class="i-off" viewBox="0 0 16 16"><path d="M2 6h2.5L8 3v10L4.5 10H2z" stroke="none"/><path d="M10.8 6l3.4 4M14.2 6l-3.4 4" fill="none"/></svg>
+  </button>
+</div>
+<button id="tap" type="button" hidden>&#9834; Tap for music</button>
+<div id="turn" aria-hidden="true">Turn your phone upright for the full view</div>
+<audio id="bgm" src="music.mp3" preload="auto"></audio>
+
+<script>
+(()=>{
+'use strict';
+const root=document.documentElement, $=s=>document.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const PPS=120, P=130;                       /* scroll px per second; camera focal distance in units */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f=n=>+n.toFixed(2);
+
+/* ================= art ================= */
+/* forest colours: bark (base, lit edge, furrow), the three sal-leaf greens, the young leaves (lime and copper), ferns, the mossy ground */
+const BARKS=['#3A2A1D','#7A5C3B','#1F150E'],[BARK,BARK_HI,BARK_LO]=BARKS,LEAF=['#2F6B3A','#4E9145','#1E4A2A'],YOUNG=['#A9C44F','#B8623A'],FERN=['#3F8A4A','#2A6B3D'],MOSS='#143524';
+const PALE=['#8E7C62','#BDAA8A','#6A5A44'];   /* the same three bark colours for the trunks that stand in the white light around the chapel */
+const f3=n=>+n.toFixed(3);
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function scal(r,n,amp,rot){let d='';const N=n*8;for(let i=0;i<N;i++){const a=rot+i/N*2*Math.PI,rr=r*(1-amp)+r*amp*Math.abs(Math.sin(n*a/2));d+=(i?'L':'M')+f(rr*Math.cos(a))+','+f(rr*Math.sin(a))}return d+'Z'}
+function marigold(id,c1,c2,c3){return `<g id="${id}"><path d="${scal(1,11,.2,0)}" fill="${c1}"/><path d="${scal(.74,9,.22,.3)}" fill="${c2}"/><path d="${scal(.48,7,.24,.1)}" fill="${c3}"/><circle r=".15" fill="${c1}"/></g>`}
+function petal5(id,c,cs,cc){let p='';for(let i=0;i<5;i++)p+=`<ellipse cx=".56" rx=".5" ry=".3" transform="rotate(${i*72})" fill="${c}" stroke="${cs}" stroke-width=".05"/>`;return `<g id="${id}">${p}<circle r=".2" fill="${cc}"/></g>`}
+/* a sal leaf: broad, with a drawn-out tip, a midrib and side veins; 1.6 long */
+function salLeaf(id,c,cs){return `<g id="${id}"><path d="M0,0C.2,-.52 .9,-.6 1.25,-.16Q1.42,-.02 1.62,0Q1.42,.02 1.25,.16C.9,.6 .2,.52 0,0Z" fill="${c}"/><path d="M.05,0H1.5M.38,0L.6,-.3M.38,0L.6,.3M.72,0L.94,-.27M.72,0L.94,.27M1.03,0L1.19,-.17M1.03,0L1.19,.17" stroke="${cs}" stroke-width=".04" fill="none" stroke-linecap="round"/></g>`}
+/* one fern frond, 1 long; k = 1 or -1 is the way its tip droops */
+function frond(id,c,cs,k){
+  let d='';
+  for(let i=1;i<=15;i++){const t=i/16,x=t,y=k*.3*t*t,L=(.05+.27*Math.sin(Math.PI*Math.min(1,t*1.1+.1)))*(1-.5*t),sl=Math.atan(k*.6*t);
+    for(const sd of[-1,1]){const a=sl+sd*1.08,ex=x+L*Math.cos(a),ey=y+L*Math.sin(a),nx=-Math.sin(a)*L*.2,ny=Math.cos(a)*L*.2,mx=(x+ex)/2,my=(y+ey)/2;
+      d+=`M${f3(x)},${f3(y)}Q${f3(mx+nx)},${f3(my+ny)} ${f3(ex)},${f3(ey)}Q${f3(mx-nx)},${f3(my-ny)} ${f3(x)},${f3(y)}Z`}}
+  return `<g id="${id}"><path d="${d}" fill="${c}"/><path d="M0,0Q.5,0 1,${k*.3}" stroke="${cs}" stroke-width=".035" fill="none" stroke-linecap="round"/></g>`}
+$('#defs').innerHTML=
+  marigold('mgO','#E8730C','#F7941D','#FDB933')+marigold('mgY','#F2A900','#FFC629','#FFE07A')+
+  petal5('flW','#FFF8EA','#E3D2AC','#F2A900')+
+  salLeaf('sl1',LEAF[0],'#1E4A2A')+salLeaf('sl2',LEAF[1],'#2F6B3A')+salLeaf('sl3',LEAF[2],'#143524')+salLeaf('slY',YOUNG[0],'#6E8A2A')+salLeaf('slR',YOUNG[1],'#7A3A1E')+
+  frond('frA1',FERN[0],'#1E4A2A',1)+frond('frA2',FERN[1],'#143524',1)+frond('frB1',FERN[0],'#1E4A2A',-1)+frond('frB2',FERN[1],'#143524',-1)+
+  `<g id="lf"><path d="M0,0C.3,-.42 .9,-.42 1.3,0C.9,.42 .3,.42 0,0Z" fill="#2F6B3A"/><path d="M.08,0H1.15" stroke="#1E4A2A" stroke-width=".05"/></g>`+
+  `<g id="lf2"><path d="M0,0C.3,-.42 .9,-.42 1.3,0C.9,.42 .3,.42 0,0Z" fill="#4E9145"/><path d="M.08,0H1.15" stroke="#2F6B3A" stroke-width=".05"/></g>`+
+  `<g id="mango"><path d="M0,0C.26,.5 .2,1.4 0,2C-.2,1.4 -.26,.5 0,0Z" fill="#2F6B3A"/><path d="M0,.1V1.8" stroke="#1E4A2A" stroke-width=".04"/></g>`;
+
+const U=(id,x,y,s,r,d)=>d===undefined?`<use href="#${id}" transform="translate(${f(x)} ${f(y)}) rotate(${f(r)}) scale(${f(s)})"/>`:`<g transform="translate(${f(x)} ${f(y)})"><g class="pp" style="--d:${f(d)}"><use href="#${id}" transform="rotate(${f(r)}) scale(${f(s)})"/></g></g>`;
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${inner}</svg>`;
+const sal=(R,i)=>{const q=R();return q<.08?'slY':q<.13?'slR':'sl'+(1+i%3)};
+
+/* a sal trunk, 640 tall: furrowed bark, lit on the side that faces the path; br adds a bough reaching in over the path */
+function trunk(seed,w,br,pale){
+  const R=rng(seed),H=640,[BARK,BARK_HI,BARK_LO]=pale?PALE:BARKS;let lo='',hi='';
+  let s=`<rect width="${w}" height="${H}" fill="${BARK}"/><rect x="${f(w*.68)}" width="${f(w*.32)}" height="${H}" fill="${BARK_HI}" opacity=".5"/><rect width="${f(w*.24)}" height="${H}" fill="${BARK_LO}" opacity=".65"/>`;
+  for(let i=0;i<w*9;i++){const x=.6+R()*(w-1.2),y=R()*H,l=6+R()*16;if(R()<.72)lo+=`M${f(x)},${f(y)}v${f(l)}`;else hi+=`M${f(x)},${f(y)}v${f(l*.7)}`}
+  s+=`<path d="${lo}" stroke="${BARK_LO}" stroke-width=".45" stroke-linecap="round" fill="none"/><path d="${hi}" stroke="${BARK_HI}" stroke-width=".35" stroke-linecap="round" fill="none" opacity=".8"/>`;
+  for(let i=0;i<3;i++)s+=`<ellipse cx="${f(w*(.3+R()*.4))}" cy="${f(60+R()*(H-120))}" rx="${f(w*.11)}" ry="${f(w*.2)}" fill="${BARK_LO}"/>`;
+  for(let i=0;i<5;i++){const rx=w*(.16+R()*.2);s+=`<ellipse cx="${f(rx+R()*(w-2*rx))}" cy="${f(R()*H)}" rx="${f(rx)}" ry="${f(4+R()*7)}" fill="#6F8A4C" opacity=".17"/>`}   /* lichen */
+  if(seed%3===0){let d=`M${f(w*.5)},${H}`,lv='',i=0;                                       /* now and then a creeper winds up the trunk */
+    for(let y=H;y>H*.2;y-=26,i++){d+=`Q${f(i%2?w*1.04:-w*.04)},${y-13} ${f(w*.5)},${y-26}`;lv+=U(sal(R,i),w*.5,y-26,3+R()*1.6,(i%2?-150:-30)+(R()-.5)*50)+U(sal(R,i+1),i%2?w*.86:w*.14,y-13,2.8+R()*1.4,(i%2?-20:-160)+(R()-.5)*50)}
+    s+=`<path d="${d}" stroke="#2A5A30" stroke-width=".7" fill="none"/>`+lv}
+  if(br){const y0=H/2-64-R()*40,x1=w+30+R()*14,y1=y0-30-R()*14;
+    s+=`<path d="M${f(w*.7)},${f(y0)}Q${f(w+12)},${f(y0-4)} ${f(x1)},${f(y1)}" stroke="${BARK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    for(let i=0;i<16;i++){const t=.3+R()*.8;s+=U(sal(R,i),w+(x1-w)*t+(R()-.5)*12,y0+(y1-y0)*t+(R()-.5)*12+4,7+R()*4,40+R()*100)}
+    for(let i=0;i<4;i++)s+=U('flW',x1-8+R()*14,y1-4+R()*12,1.8+R()*.8,R()*72)}
+  return svg(w,H,s);
+}
+/* sal leaves closing overhead: thick at the sides, open over the path; 250 x 200 */
+function canopy(seed){
+  const R=rng(seed),lv=[],low=x=>96+80*Math.pow(Math.abs(x-125)/125,1.3)+10*Math.sin(x*.11+seed);
+  let s=`<path d="M-8,${f(150+R()*20)}Q70,${f(120+R()*20)} 112,${f(60+R()*30)}M258,${f(140+R()*20)}Q180,${f(118+R()*20)} 140,${f(50+R()*30)}" stroke="${BARK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<180;i++){const x=R()*250,y=low(x)*Math.pow(R(),.6);lv.push([y,U(sal(R,i),x,y,8+R()*5,55+R()*70)])}
+  lv.sort((a,b)=>a[0]-b[0]);s+=lv.map(p=>p[1]).join('');
+  for(let i=0;i<16;i++){const x=R()*250;s+=U('flW',x,low(x)-R()*24,2+R()*1.2,R()*72)}
+  return svg(250,200,s);
+}
+function clump(x,y,n,len,R,d0){
+  let s='';
+  for(let i=0;i<n;i++){const a=-168+156*(i+.5)/n+(R()-.5)*14,L=len*(.7+.5*Math.sin(Math.PI*(i+.5)/n))*(.85+R()*.3);
+    s+=U((a>-90?'frA':'frB')+(i%2+1),x+(R()-.5)*4,y,L,a,d0===undefined?undefined:d0+R()*.3)}
+  return s;
+}
+/* a mossy rise at the side of the path with ferns along its top; 120 x 170, sloping down to the path on its right */
+function bank(seed){
+  const R=rng(seed);
+  let s=`<path d="M-14,170V52Q6,22 38,28Q76,6 100,40Q128,64 156,170Z" fill="${MOSS}"/><path d="M-14,58Q6,28 38,34Q76,12 100,46Q124,66 146,146" fill="none" stroke="${LEAF[2]}" stroke-width="3.4" opacity=".7"/>`;
+  [[8,40,5,26],[38,28,7,34],[72,18,7,38],[100,40,6,30],[122,74,5,24]].forEach(([x,y,n,l])=>s+=clump(x,y+3,n,l,R));
+  for(let i=0;i<9;i++)s+=U('sl'+(1+i%3),8+R()*110,34+R()*30,6+R()*4,-150+R()*120);
+  for(let i=0;i<7;i++)s+=U('flW',6+R()*112,30+R()*36,1.5+R()*.8,R()*90);
+  return svg(120,170,s);
+}
+/* ferns, sal leaves and blossom for the bottom corner of a scene */
+function thicket(seed){
+  const R=rng(seed);let s='';
+  for(let i=0;i<7;i++){const a=-96+i*14+(R()-.5)*8;s+=U((a>-90?'frA':'frB')+(i%2+1),1+R()*4,39-R()*3,20+R()*14,a,.04+i*.05)}
+  for(let i=0;i<8;i++){const a=(8+R()*74)*Math.PI/180,r=6+R()*16;s+=U(sal(R,i),r*Math.cos(a)*.7,40-r*Math.sin(a)*.7,6.5+R()*3.5,-a*180/Math.PI+(R()-.5)*40,.1+r/60)}
+  for(let i=0;i<6;i++){const a=R()*90*Math.PI/180,r=4+R()*17;s+=U(i<5?'flW':'mgY',r*Math.cos(a),40-r*Math.sin(a),i<5?2.2+R()*1.2:3,R()*360,.3+r/40)}
+  return svg(40,40,s);
+}
+/* a leafy sal twig reaching out of a corner */
+function spray(seed){
+  const R=rng(seed),P0=[-2,42],P1=[12,22],P2=[35,13];
+  let s=`<path class="dr" pathLength="1" d="M${P0}Q${P1} ${P2}" stroke="${BARK_HI}" stroke-width=".9" stroke-linecap="round"/>`;
+  for(let i=0;i<13;i++){const t=(i+.7)/13.4,m=1-t,x=m*m*P0[0]+2*m*t*P1[0]+t*t*P2[0],y=m*m*P0[1]+2*m*t*P1[1]+t*t*P2[1];
+    const ang=Math.atan2(2*m*(P1[1]-P0[1])+2*t*(P2[1]-P1[1]),2*m*(P1[0]-P0[0])+2*t*(P2[0]-P1[0]))*180/Math.PI,sd=i%2?1:-1;
+    s+=U(sal(R,i),x,y,8.5-3.5*t+R()*1.5,ang+sd*(50+R()*20),.06+t*.5);
+    if(i%3===1)s+=U('flW',x+sd*2,y-sd*1.5,2+R()*.9,R()*72,.14+t*.5)}
+  return svg(40,40,s);
+}
+/* a bough of sal leaves and blossom arching over a scene */
+function leafArch(seed,N=58){
+  const R=rng(seed);let lv='',fl='';
+  for(let i=0;i<N;i++){
+    const a=Math.PI*(1-i/(N-1)),c=Math.cos(a),s=Math.sin(a);
+    const x=50+45*Math.sign(c)*Math.pow(Math.abs(c),.55)+(R()-.5)*4.4,y=67-58*Math.pow(s,.8)+(R()-.5)*4.4,out=Math.atan2(y-40,x-50)*180/Math.PI,dd=.66*s;
+    lv+=U(sal(R,i),x,y,5.5+R()*3,out+(R()-.5)*100,dd*.8)+U(sal(R,i+1),x,y,4.5+R()*3,out+180+(R()-.5)*90,dd*.8)+U(sal(R,i+2),x,y,4+R()*3,out+90+(R()-.5)*120,dd*.8);
+    const q=R();if(q<.42)fl+=U('flW',x+(R()-.5)*3,y+(R()-.5)*3,1.7+R()*1.1+.5*s,R()*72,dd+.03);else if(q<.52)fl+=U(R()<.5?'mgY':'mgO',x,y,2.1+R()*.8,R()*360,dd+.03);
+  }
+  for(let j=0;j<9;j++){const x=50+(j-4)*2.6+(R()-.5)*2,y=9.5+(R()-.5)*4;lv+=U(sal(R,j),x,y,5.5+R()*3,(j%2?0:180)+(R()-.5)*70,.5);if(j%3===1)fl+=U('flW',x,y+(R()-.5)*3,2.2+R(),R()*72,.56)}   /* close the crown of the arch */
+  return svg(100,70,lv+fl);
+}
+/* a hanging creeper */
+function vine(seed){
+  const R=rng(seed),H=226;let d='M6.5,0',s='',i=0;
+  for(let y=0;y<H-6;y+=12,i++)d+=`Q${f(6.5+(i%2?2.6:-2.6))},${y+6} 6.5,${y+12}`;
+  s=`<path class="dr" pathLength="1" d="${d}" stroke="#2A5A30" stroke-width=".45"/>`;
+  i=0;for(let y=5;y<H-4;y+=5.2+R()*2,i++){const sd=i%2?1:-1;
+    s+=i%6===5?U('flW',6.5+sd*1.2,y,1.5+R()*.5,R()*72,y/H*.64):U(sal(R,i),6.5,y,2.6+R()*1.2,90-sd*(48+R()*20),y/H*.64)}
+  return svg(13,230,s+U('sl1',6.5,H,3.6,60,.66)+U('sl2',6.5,H,3.6,120,.66)+U('flW',6.5,H+.5,2.3,0,.68));
+}
+/* the two boughs that close the path at the start */
+function bough(seed){
+  const R=rng(seed);let s=`<rect x="-400" y="-300" width="514" height="840" fill="#0F2E22"/>`;
+  for(let i=0;i<300;i++){const e=R(),x=-6+134*(i<70?.72+.28*e:e),y=-8+R()*256;s+=U(sal(R,i),x-8,y,9+R()*6,(R()-.5)*110+(R()<.5?20:-20))}
+  for(let i=0;i<22;i++)s+=U(i%7===3?'mgY':'flW',84+R()*40,R()*240,i%7===3?3.2:2.4+R()*1.6,R()*72);
+  return `<svg viewBox="0 0 120 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${s}</svg>`;
+}
+function birds(){
+  return svg(64,24,[[8,14,1],[20,8,.8],[30,17,.9],[43,10,.7],[55,16,.85],[36,4,.6]].map(([x,y,k],i)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="flap" style="animation-delay:${f(-i*.17)}s" d="M-3.2,0Q-1.6,-2.4 0,0Q1.6,-2.4 3.2,0" fill="none" stroke="#DCEBD2" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join(''));
+}
+/* a chital, dark against the sunrise */
+function deer(stag){
+  const c='#0D2016';
+  return svg(40,36,`<g fill="${c}" stroke="${c}" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.15" fill="none" d="M24.4,20.5L25,34.6M21.8,21L21.2,34.6M11.2,20.6L9.4,27.4L10.2,34.6M13.6,21.2L13.2,34.6"/>
+    <path stroke="none" d="M8.2,17.4C8,13.8 11,12.4 14.6,12.8C18,13.2 21,12.6 23.6,11.2L27.6,5.6C28.2,4.6 29.6,4.2 30.8,4.6L34.6,6.4C35.4,6.8 35.2,7.8 34.4,7.8L31,8.2C30,10.6 28.6,13.4 27.2,16.2C26.8,19.6 24.8,22.4 21.4,22.6C17.8,22.8 14.6,23 11.8,22.2C9.6,21.4 8.4,19.6 8.2,17.4Z"/>
+    <path stroke="none" d="M28.6,4.9L26.6,1.6L30.4,3.9ZM8.6,15L6.4,17.6L8.6,18Z"/>
+    ${stag?`<path fill="none" stroke-width=".55" d="M29.6,4.2C29,1.4 29.6,-1.6 31.6,-3.6M29.5,1.2L27.4,-.8M30.2,-1.6L32.4,-1.2M30.6,4.4C31.2,2 32.6,.2 34.8,-.8M31.8,1.6L33.8,1.8"/>`:''}
+  </g><g fill="#F7F1E1" opacity=".5">${[[12,15.4],[14.6,17.6],[17.2,15],[19.8,17.2],[22.2,14.8],[15.6,20],[19,19.8],[11.4,18.6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".42"/>`).join('')}</g>`);
+}
+function toran(){
+  const R=rng(8);let s=`<path d="M0,3Q118,63 236,3" fill="none" stroke="#3A1E0A" stroke-width=".4"/>`;
+  for(let i=1;i<46;i++){const t=i/46,x=236*t,y=3+30*(1-Math.pow(2*t-1,2));s+=i%3===0?U('mgO',x,y+1.8,2.7,0):U('mango',x,y,4.8,(R()-.5)*14)}
+  return svg(236,47,s);
+}
+function madua(){
+  const R=rng(5),G=70,skin='#6B3F26',cloth='#FFF8EA',red='#C4242B',hal='#FFC21A',ink='#7A2A22',hair='#1E1712';let s='';
+  const post=(x,top,w,c,d)=>{let n='';for(let y=6;y<G-top;y+=6.5)n+=`<path d="M${-w/2},${-y}H${w/2}" stroke="#3E4A12" stroke-width=".35"/>`;
+    return `<g transform="translate(${x} ${G})"><g class="gy" style="--d:${d}"><rect x="${-w/2}" y="${-(G-top)}" width="${w}" height="${G-top}" rx=".5" fill="${c}"/>${n}</g></g>`};
+  s+=`<ellipse class="of" style="--d:0" cx="50" cy="${G+.6}" rx="46" ry="3.6" fill="#B86A00" fill-opacity=".25"/>`;
+  s+=post(31,25,1.8,'#93A341',0)+post(69,25,1.8,'#93A341',.02)+post(13,19,2.7,'#6E7F24',.04)+post(87,19,2.7,'#6E7F24',.06);
+  s+=`<path class="dr" style="--d:.09" pathLength="1" d="M10,20H90M31,26H69M13,20L31,26M87,20L69,26" stroke="#5C6B1C" stroke-width="1.5" stroke-linecap="round"/>`;
+  let th=[];
+  for(let i=0;i<96;i++){const x=6+R()*88,y=7+R()*15;th.push([y,U(R()<.45?'lf2':'lf',x,y,6.5+R()*4.5,60+R()*60,.1+.2*(x/100))])}
+  th.sort((a,b)=>a[0]-b[0]);s+=th.map(p=>p[1]).join('');
+  for(let i=0;i<9;i++)s+=U('flW',10+i*10+R()*4,9+R()*10,1.5+R()*.6,R()*90,.24+.018*i);
+  s+=`<path class="dr" style="--d:.32" pathLength="1" d="M13,23Q50,33 87,23" stroke="#3A1E0A" stroke-width=".3"/>`;
+  for(let i=1;i<24;i++){const t=i/24,x=13+74*t,y=23+5*(1-Math.pow(2*t-1,2));s+=i%3===0?U('mgO',x,y+1.2,1.9,0,.33+.1*t):U('mango',x,y,3.3,(R()-.5)*14,.33+.1*t)}
+  /* a small kalash and lamp at the back */
+  s+=`<g transform="translate(50 ${G}) scale(1.22) translate(-50 ${-G})">`;
+  let ml='';[112,138,162,198,222,248].forEach(r=>ml+=`<use href="#mango" transform="translate(0 -14.4) rotate(${r}) scale(4.4)"/>`);
+  s+=`<g transform="translate(50 63.8) scale(.58)"><g class="pg" style="--d:.4">${ml}
+    <path d="M-3.2,-13C-9.4,-12 -9.8,-1.4 -4,-.3H4C9.8,-1.4 9.4,-12 3.2,-13Z" fill="#9A3B1E" stroke="#4A1C0C" stroke-width=".4"/>
+    <rect x="-3.7" y="-14.7" width="7.4" height="1.9" rx=".6" fill="#7A2A14"/>
+    <path d="M-7.9,-8Q0,-6 7.9,-8M-7.5,-4.6Q0,-2.8 7.5,-4.6" stroke="#FFF8EA" stroke-width=".5" fill="none"/>
+    <path d="M-2.3,-16.6Q0,-14.2 2.3,-16.6Z" fill="#5E2010"/>
+    <g class="flame"><path d="M0,-21.6C1.7,-19.4 1.3,-17.2 0,-17C-1.3,-17.2 -1.7,-19.4 0,-21.6Z" fill="#F0570A"/><path d="M0,-19.6C.8,-18.6 .6,-17.4 0,-17.3C-.6,-17.4 -.8,-18.6 0,-19.6Z" fill="#FFE07A"/></g></g></g>`;
+  /* the one receiving haldi, on a low wooden seat */
+  const seat=(cx,woman,d)=>`<g class="ri" style="--d:${d}">
+    <rect x="${cx-8}" y="63.4" width="16" height="2" rx=".6" fill="#8A5A2B" stroke="#4A2606" stroke-width=".25"/><path d="M${cx-6},65.4V70M${cx+6},65.4V70" stroke="#6B4320" stroke-width="1.3"/>
+    <path d="M${cx-7.2},63.4Q${cx-7.8},58.4 ${cx-3.3},57.8H${cx+3.3}Q${cx+7.8},58.4 ${cx+7.2},63.4Z" fill="${cloth}" stroke="${ink}" stroke-width=".25"/>
+    <path d="M${cx-7},62.3H${cx+7}" stroke="${red}" stroke-width=".8"/>
+    <path d="M${cx-3.4},50.6H${cx+3.4}L${cx+3.7},58.2H${cx-3.7}Z" fill="${cloth}" stroke="${ink}" stroke-width=".25"/>
+    ${woman?`<path d="M${cx-3.2},50.9L${cx+3.5},57.7" stroke="${red}" stroke-width="1"/>`:`<path d="M${cx-3.3},50.9L${cx-1.5},58M${cx+3.3},50.9L${cx+1.5},58" stroke="${red}" stroke-width=".7"/>`}
+    <path d="M${cx-3.3},51.4Q${cx-6.2},55.6 ${cx-4.6},59.4M${cx+3.3},51.4Q${cx+6.2},55.6 ${cx+4.6},59.4" fill="none" stroke="${skin}" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="${cx-.8}" y="49.3" width="1.6" height="1.7" fill="${skin}"/><circle cx="${cx}" cy="47.2" r="2.75" fill="${skin}"/>
+    ${woman?`<path d="M${cx-2.75},47A2.75,2.75 0 0 1 ${cx+2.75},47Q${cx},45.3 ${cx-2.75},47Z" fill="${hair}"/><circle cx="${cx+2.3}" cy="45" r="1.3" fill="${hair}"/><circle cx="${cx+3.1}" cy="44.2" r=".6" fill="#F7941D"/>`:`<path d="M${cx-2.75},47.3A2.75,2.75 0 0 1 ${cx+2.75},47.3Q${cx},44.8 ${cx-2.75},47.3Z" fill="${hair}"/>`}</g>`;
+  const dab=(cx,d)=>`<g class="of" style="--d:${d}"><ellipse cx="${cx-1.5}" cy="48.4" rx=".85" ry=".6" fill="${hal}"/><ellipse cx="${cx+1.5}" cy="48.4" rx=".85" ry=".6" fill="${hal}"/>
+    <path d="M${cx-5.5},54.6L${cx-5},58M${cx+5.5},54.6L${cx+5},58" stroke="${hal}" stroke-width="1" stroke-linecap="round"/><circle cx="${cx-4.6}" cy="59.5" r=".85" fill="${hal}"/><circle cx="${cx+4.6}" cy="59.5" r=".85" fill="${hal}"/></g>`;
+  /* a relative walks in and reaches out with haldi on her palm */
+  const rel=d=>`<g class="wk" style="--d:${d}"><g transform="translate(30.5 ${G})">
+    <path d="M-2.9,-20.4H2.9L4.6,0H-4.6Z" fill="${cloth}" stroke="${ink}" stroke-width=".25"/>
+    <path d="M-4.35,-3.4H4.35M-4.5,-1.4H4.5" stroke="${red}" stroke-width=".9"/><path d="M-2.7,-20.2L3.5,-9.5" stroke="${red}" stroke-width="1.1"/>
+    <circle cy="-23.8" r="2.75" fill="${skin}"/><path d="M-2.75,-24A2.75,2.75 0 0 1 2.75,-24Q0,-25.7 -2.75,-24Z" fill="${hair}"/><circle cx="-2.4" cy="-25.9" r="1.3" fill="${hair}"/><circle cx="-3.2" cy="-26.7" r=".6" fill="#F7941D"/>
+    <g class="reach" style="--d:${f(d+.06)}"><g class="pat"><path d="M2.4,-19.2Q6,-19.4 9.3,-21.5" fill="none" stroke="${skin}" stroke-width="1.5" stroke-linecap="round"/><circle cx="9.6" cy="-21.7" r="1" fill="${hal}"/></g></g></g></g>`;
+  let al='';for(let i=0;i<18;i++){const a=i/18*2*Math.PI;al+=`<circle cx="${f(50+11*Math.cos(a))}" cy="${f(G+1.4+1.9*Math.sin(a))}" r=".55" fill="#FFF8EA"/>`}
+  s+=`<g class="of" style="--d:.42">${al}</g>`;
+  s+=seat(42,false,.44)+seat(58,true,.48)+dab(42,.66)+dab(58,.68);
+  s+=rel(.54)+`<g transform="translate(100 0) scale(-1 1)">${rel(.58)}</g>`;
+  /* the bowl of haldi, kept in front */
+  s+=`<g transform="translate(50 ${G+1.8})"><g class="pg" style="--d:.5"><path d="M-6.4,-4.8C-5.3,.9 5.3,.9 6.4,-4.8Z" fill="#8A4B12" stroke="#4A2606" stroke-width=".3"/><ellipse cy="-4.8" rx="6.4" ry="1.7" fill="#F2A900" stroke="#4A2606" stroke-width=".3"/><ellipse cx="-1.3" cy="-5.1" rx="2.9" ry=".6" fill="#FFD24D"/></g></g></g>`;
+  return svg(100,76,s);
+}
+/* two sal trees whose boughs meet overhead in a pointed arch: the forest's own church door */
+function nave(seed){
+  const R=rng(seed),[BARK,BARK_HI]=PALE;let s='',lv='';
+  const bz=(p,t)=>{const m=1-t;return[0,1].map(j=>m*m*m*p[0][j]+3*m*m*t*p[1][j]+3*m*t*t*p[2][j]+t*t*t*p[3][j])};
+  for(const k of[-1,1]){const x=300+k*66,A=[[x,340],[x,286],[300+k*44,258],[300,232]];
+    s+=`<path d="M${x},700V340C${A[1]} ${A[2]} ${A[3]}" fill="none" stroke="${BARK}" stroke-width="13" stroke-linecap="round"/>
+      <path d="M${x-k*4},700V340C${x-k*4},290 ${300+k*40},262 300,237" fill="none" stroke="${BARK_HI}" stroke-width="2.6" opacity=".5"/>
+      <path d="M${x},420Q${x+k*34},372 ${x+k*84},356M${x},330Q${x+k*30},280 ${x+k*74},250M${x+k*2},300Q${x+k*4},240 ${x+k*30},190" fill="none" stroke="${BARK}" stroke-width="4.5" stroke-linecap="round"/>`;
+    for(let i=0;i<28;i++){const[px,py]=bz(A,R());lv+=U(sal(R,i),px+(R()-.5)*16,py-4+(R()-.5)*14,8+R()*5,40+R()*100)}
+    for(let i=0;i<16;i++)lv+=U(sal(R,i),x+k*(20+R()*70),250+R()*120,8+R()*5,40+R()*100)}
+  for(let i=0;i<190;i++){const dx=(R()-.5)*360,y=20+R()*(Math.abs(dx)<62?206+dx*dx/40:250);lv+=U(sal(R,i),300+dx,y,9+R()*5,40+R()*100)}
+  for(let i=0;i<20;i++){const dx=(R()-.5)*320;lv+=U('flW',300+dx,60+R()*(Math.abs(dx)<62?160:200),2.2+R()*1.4,R()*72)}
+  return svg(600,700,s+lv);
+}
+/* a white village chapel with a red roof; the rose window sits in its gable */
+function chapel(){
+  return svg(230,700,`<path d="M4,700V186L115,40L226,186V700Z" fill="#FFFDF7" stroke="#C9A45C" stroke-width="1"/>
+    <path d="M-12,200L115,30L242,200" fill="none" stroke="#A8432B" stroke-width="9"/><path d="M-12,207L115,38L242,207" fill="none" stroke="#7E2F1E" stroke-width="1.2"/>
+    <path d="M115,-6V28M104,5H126" stroke="#C9A45C" stroke-width="3" stroke-linecap="round"/>`);
+}
+function rose(){
+  const cols=['#9E1B32','#1F4E9C','#D99A1B','#1E7A4C','#6A2C8A','#C2410C'];
+  let s=`<circle cx="60" cy="60" r="59" fill="#3A2416"/>`;
+  for(let i=0;i<24;i++){const a=i/24*2*Math.PI;s+=`<circle class="${i%2?'tw':''}" style="animation-delay:${f(-i*.37)}s" cx="${f(60+52.6*Math.cos(a))}" cy="${f(60+52.6*Math.sin(a))}" r="3.5" fill="${cols[i%6]}"/>`}
+  for(let i=0;i<12;i++)s+=`<g transform="translate(60 60) rotate(${i*30})"><path class="${i%2?'':'tw'}" style="animation-delay:${f(-i*.53)}s" d="M19,0C26,-10.5 41,-10.5 47.5,0C41,10.5 26,10.5 19,0Z" fill="${cols[i%6]}"/><path d="M23,0H44" stroke="rgba(255,240,200,.35)" stroke-width=".5"/></g>`;
+  for(let i=0;i<12;i++){const a=(i+.5)/12*2*Math.PI;s+=`<circle cx="${f(60+14.4*Math.cos(a))}" cy="${f(60+14.4*Math.sin(a))}" r="2.7" fill="${cols[(i+3)%6]}"/>`}
+  s+=`<circle cx="60" cy="60" r="9.6" fill="#F3C96B"/><path d="M60,53.4V66.6M55.6,57.8H64.4" stroke="#3A2416" stroke-width="1.4" stroke-linecap="round"/>`;
+  [59,48.8,17.8,9.6].forEach((r,i)=>s+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="#C9A45C" stroke-width="${i?'.6':'1.6'}"/>`);
+  return svg(120,120,s);
+}
+function candle(){
+  return svg(16,72,`<circle class="tw" cx="8" cy="11.5" r="7.5" fill="#FFCF7A" opacity=".3"/><path d="M8,72V34M3,72H13M5,70H11M4.4,34H11.6" stroke="#C9A45C" stroke-width="1" stroke-linecap="round"/><rect x="6" y="14.5" width="4" height="19.5" rx=".5" fill="#FFF8E7" stroke="#C9A45C" stroke-width=".35"/>
+    <g transform="translate(8 31)"><g class="flame"><path d="M0,-21.6C1.7,-19.4 1.3,-17.2 0,-17C-1.3,-17.2 -1.7,-19.4 0,-21.6Z" fill="#F0760A"/><path d="M0,-19.6C.8,-18.6 .6,-17.4 0,-17.3C-.6,-17.4 -.8,-18.6 0,-19.6Z" fill="#FFE07A"/></g></g>`);
+}
+function lights(seed){
+  const R=rng(seed),cols=['#FFD86B','#FFF3C4','#FF9A6B','#FFC629'];let s='';
+  [[0,2,250,21],[0,9,250,13]].forEach(([x0,y0,x1,sag],j)=>{
+    s+=`<path d="M${x0},${y0}Q${(x0+x1)/2},${y0+sag*2} ${x1},${y0}" fill="none" stroke="rgba(246,239,226,.4)" stroke-width=".3"/>`;
+    const n=30-j*5;for(let i=1;i<n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+sag*(1-Math.pow(2*t-1,2))+1.3,c=cols[(i+j+seed)%4];
+      s+=`<g class="tw" style="animation-delay:${f(-R()*3)}s"><circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="${c}" opacity=".14"/><circle cx="${f(x)}" cy="${f(y)}" r="1.9" fill="${c}" opacity=".3"/><circle cx="${f(x)}" cy="${f(y)}" r="1.05" fill="${c}"/></g>`}
+  });
+  return svg(250,62,s);
+}
+function dancers(){
+  const B=27,skin='#6B3F26';let s='',arms='';const xs=[];
+  for(let i=0;i<7;i++)xs.push(20+10*i);
+  for(let i=0;i<6;i++)arms+=`M${xs[i]+2.2},${B-14.5}Q${xs[i]+5},${B-10.5} ${xs[i+1]-2.2},${B-14.5}`;
+  s+=`<path d="${arms}" fill="none" stroke="${skin}" stroke-width=".9" stroke-linecap="round"/>`;
+  xs.forEach((x,i)=>{s+=`<g transform="translate(${x} ${B})"><g class="sw" style="animation-delay:${f(-.26*i)}s">
+    <path d="M-2.3,-16.5H2.3L3.8,0H-3.8Z" fill="#FFF8EA" stroke="#7A2A22" stroke-width=".25"/>
+    <path d="M-3.55,-2.9H3.55M-3.7,-1.2H3.7" stroke="#C4242B" stroke-width=".85"/>
+    <path d="M-2.2,-16.3L2.9,-7.5" stroke="#C4242B" stroke-width="1"/>
+    <circle cy="-19.3" r="2.25" fill="${skin}"/><circle cx="${i%2?-2:2}" cy="-20.7" r="1.2" fill="#1E1712"/><circle cx="${i%2?-2.7:2.7}" cy="-21.5" r=".6" fill="#F7941D"/></g></g>`});
+  const man=x=>`<g transform="translate(${x} ${B})"><path d="M-2.3,-8.5H2.3L2.8,-.2H-2.8Z" fill="#FFF8EA" stroke="#7A2A22" stroke-width=".25"/><path d="M-2.7,-1.4H2.7" stroke="#C4242B" stroke-width=".7"/>
+    <path d="M-2.1,-16.5H2.1L2.3,-8.5H-2.3Z" fill="${skin}"/><circle cy="-19.3" r="2.25" fill="${skin}"/><path d="M-2.3,-20.3H2.3" stroke="#C4242B" stroke-width="1"/>`;
+  s+=man(8)+`<g class="bt"><rect x="-4.6" y="-13.2" width="9.2" height="4.4" rx="2" fill="#A1461F" stroke="#4A1C0C" stroke-width=".25"/><ellipse cx="-4.6" cy="-11" rx=".9" ry="2.2" fill="#F1E2BF" stroke="#4A1C0C" stroke-width=".2"/><ellipse cx="4.6" cy="-11" rx=".9" ry="2.2" fill="#F1E2BF" stroke="#4A1C0C" stroke-width=".2"/><path d="M-3,-13V-8.9M-1,-13.2V-8.8M1,-13.2V-8.8M3,-13V-8.9" stroke="#F1E2BF" stroke-width=".25"/></g></g>`;
+  s+=man(89)+`</g><g transform="translate(95 ${B})"><g class="bt"><path d="M-4.6,-6.4A4.6,6.2 0 0 0 4.6,-6.4Z" fill="#3A2318" stroke="#E8C987" stroke-width=".2"/><ellipse cy="-6.4" rx="4.6" ry="1.3" fill="#F1E2BF" stroke="#3A2318" stroke-width=".25"/></g><path d="M-6.5,-12L-1.5,-7M-1,-13L1.2,-7.2" stroke="#E8C987" stroke-width=".5" stroke-linecap="round"/></g>`;
+  return svg(100,30,s);
+}
+const ART={arch:()=>leafArch(7),gate:()=>leafArch(33,74),
+  thicket:()=>thicket(9),thicket2:()=>thicket(14),spray:()=>spray(5),spray2:()=>spray(11),
+  vine:()=>vine(3),vine2:()=>vine(12),toran,madua,dancers,rose,candle,birds,stag:()=>deer(1),doe:()=>deer(0),
+  nave1:()=>nave(21),nave2:()=>nave(22),nave3:()=>nave(23),chapel,
+  lights:()=>lights(1),lights2:()=>lights(2),boughL:()=>bough(41),boughR:()=>bough(42)};
+$$('[data-art]').forEach(el=>{el.innerHTML=ART[el.dataset.art]()});
+
+/* the leafy border above and below the three dates */
+function band(c){
+  const s=`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'><path d='M0 7Q6 3 12 7T24 7' fill='none' stroke='${c}' stroke-width='1' stroke-linecap='round'/><g fill='${c}'><path d='M5 4.6C6.5 1.2 9.5 .8 11 2.4C9.8 5 7.2 5.8 5 4.6Z'/><path d='M17 9.4C18.5 12.8 21.5 13.2 23 11.6C21.8 9 19.2 8.2 17 9.4Z'/></g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+}
+root.style.setProperty('--band-cream',band('#F7F1E1'));
+
+/* ================= the forest along the path =================
+   Every row stands one thing at a depth. x is left (-) or right (+) of the path; anything on the right is mirrored.
+   PATH trunks are passed between scenes and only come out of the mist when the camera is near;
+   STAND trunks stay in view at the edges while the camera rests at a scene. */
+const wld=$('#world'),MIST='60,125',SCENES=[330,600,920,1270,1950,2370,2670];
+function put(html,z,x,y,w,h,o={}){
+  const el=document.createElement('div');el.className='L'+(o.cls?' '+o.cls:'');Object.assign(el.dataset,{z,x,y,w,h});
+  if(o.far)el.dataset.far=o.far;if(o.near)el.dataset.near=o.near;el.innerHTML=html;if(o.flip)el.firstElementChild.style.scale='-1 1';wld.prepend(el);
+}
+/* [depth, x, width, 1 = with a bough over the path] */
+const PATH=[[40,-66,13],[40,68,12],[96,-47,11,1],[120,50,12],[160,-72,14],[188,66,12,1],[228,-44,10],[250,46,11,1],[292,-63,13],[300,66,13],
+  [470,-42,11,1],[486,44,11],[512,-60,12],[530,58,12,1],[548,-38,10],
+  [740,44,11,1],[752,-50,12],[784,-38,10],[800,60,12],[826,-62,13,1],[842,40,10],[868,-46,11],[870,52,11],
+  [1060,-44,11],[1072,48,12,1],[1104,-60,12,1],[1128,40,10],[1160,-70,13],[1164,72,13],[1212,-66,12],[1216,68,12],
+  [1410,-46,11,1],[1432,50,12],[1470,-62,12],[1492,40,10,1],[1535,-42,11],[1548,58,12],[1602,-112,13],[1602,112,13],[1660,-90,11],[1668,92,12],[1727,-112,13],[1727,112,13],[1785,-92,12],[1790,90,11],[1847,-112,13],[1847,112,13],[1880,-70,12],[1886,72,12],
+  [2150,-70,12],[2156,72,12],[2196,-48,11,1],[2210,50,11],[2238,-110,13],[2238,110,13],[2260,-60,12],[2270,62,12,1],[2318,-52,11],[2320,54,11],
+  [2510,-46,11,1],[2524,48,11],[2556,-62,12],[2566,60,12,1],[2600,-70,12],[2610,72,12]];
+const STAND=[[338,-55,13],[336,56,12],[392,-72,12],[400,74,13],[452,-98,14],[446,100,13],
+  [607,-56,12],[606,57,13],[662,-73,12],[668,74,12],[718,-100,13],[712,98,13],
+  [927,-57,12],[926,58,13],[985,-76,12],[990,80,13],[1040,-104,13],[1046,100,14],
+  [1277,-58,13],[1276,59,12],[1330,-76,12],[1335,78,13],[1388,-100,13],[1392,102,13],
+  [1957,-60,12],[1956,61,13],[2012,-78,12],[2018,80,13],[2068,-106,13],[2064,108,14],
+  [2377,-56,12],[2376,57,13],[2432,-74,12],[2438,76,13],[2490,-100,13],[2484,102,13],
+  [2677,-56,13],[2676,57,12],[2732,-74,12],[2738,76,13],[2792,-102,13],[2786,100,14]];
+SCENES.forEach(z=>STAND.push([z+14,-104,14],[z+18,106,14],[z+58,-140,13],[z+64,146,13],[z+120,-152,14],[z+126,156,14]));   /* further out, for wide screens */
+const pale=z=>z>1480&&z<2110;
+PATH.forEach(([z,x,w,br],i)=>put(trunk(100+i,w,br,pale(z)),z,x,0,w,640,{far:MIST,near:'-16,-70',flip:x>0}));
+STAND.forEach(([z,x,w],i)=>put(trunk(300+i,w,0,pale(z)),z,x,0,w,640,{near:'-16,-70',flip:x>0}));
+/* canopy overhead, by depth */
+[100,215,478,540,748,808,864,1066,1126,1418,1500,1562,1662,1790,1890,2196,2514,2574].forEach((z,i)=>put(canopy(50+i),z,0,-150,250,200,{far:MIST,near:'-8,-60',cls:'swing'}));
+/* undergrowth at the sides of the path: [depth, x] */
+[[70,-62],[90,64],[170,-70],[200,66],[262,-64],[280,66],[474,-64],[500,62],[544,-66],[744,64],[770,-62],[812,66],[836,-64],[866,62],
+ [1064,-64],[1090,66],[1130,-62],[1168,64],[1210,-66],[1414,64],[1440,-62],[1490,66],[1530,-64],[1575,64],[1640,-66],[1700,64],[1765,-64],[1820,66],[1876,-62],
+ [2150,66],[2200,-64],[2250,64],[2300,-66],[2512,64],[2540,-62],[2580,66],[2612,-64]].forEach(([z,x],i)=>put(bank(70+i),z,x,185,120,170,{far:MIST,near:'-10,-60',flip:x>0}));
+/* the rise the deer stand on, behind the three dates */
+put(bank(95),1002,-58,205,120,170,{far:'110,240',near:'-10,-60'});put(bank(96),1003,60,208,120,170,{far:'110,240',near:'-10,-60',flip:true});
+
+/* ================= camera path ================= */
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, sm=t=>t*t*(3-2*t);
+const EASE={out:t=>1-Math.pow(1-t,4),io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lin:t=>t};
+/* [name, depth, seconds travelling to it, seconds dwelling] */
+const STN=[['hero',330,5,7.6],['photo',600,3,5.8],['dates',920,3,6.2],['haldi',1270,3.2,9.8],['wed',1950,6.4,10.8],['rec',2370,4.2,8.8],['end',2670,3,7.5]];
+const kt=[0,1.6],kz=[0,0],ARR={};
+{let t=1.6;STN.forEach(([n,z,tr,dw],i)=>{t+=tr;kt.push(t);kz.push(z-15);ARR[n]=t;t+=dw;kt.push(t);kz.push(i===STN.length-1?z:z+13)})}
+const D=kt[kt.length-1];
+function pchip(xs,ys){
+  const n=xs.length,hh=[],dl=[],m=new Array(n);
+  for(let i=0;i<n-1;i++){hh[i]=xs[i+1]-xs[i];dl[i]=(ys[i+1]-ys[i])/hh[i]}
+  m[0]=dl[0];m[n-1]=dl[n-2];
+  for(let i=1;i<n-1;i++){if(dl[i-1]*dl[i]<=0)m[i]=0;else{const w1=2*hh[i]+hh[i-1],w2=hh[i]+2*hh[i-1];m[i]=(w1+w2)/(w1/dl[i-1]+w2/dl[i])}}
+  return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=0;while(x>xs[i+1])i++;const t=(x-xs[i])/hh[i],t2=t*t,t3=t2*t;
+    return(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*hh[i]*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*hh[i]*m[i+1]};
+}
+const camZ=pchip(kt,kz);
+
+/* ================= colour of the air, by depth ================= */
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+/* c0, c1: the glow ahead and the shade around it. dust: pollen. mist: the haze lying low (ma = how much).
+   lf: colours of the drifting leaves (pm = how many). beam: strength of the sunbeams. fly: fireflies. */
+const ZN={predawn:{c0:'#2B6A58',c1:'#07190F',dust:'#DCEBD2',mist:'#9FD0C0',lf:['#2F6B3A','#4E9145','#EBCB86'],pm:.14,beam:.1,ma:.16,fly:.3},
+  dawn:{c0:'#4F8046',c1:'#12301F',dust:'#FFF1C2',mist:'#FFE9A8',lf:['#4E9145','#A9C44F','#EBCB86','#FFF8EA'],pm:.24,beam:.85,ma:.22,fly:0},
+  shade:{c0:'#235638',c1:'#07180F',dust:'#E9F2D8',mist:'#FFD98A',lf:['#2F6B3A','#4E9145','#B8623A'],pm:.16,beam:.3,ma:.2,fly:.12},
+  haldi:{c0:'#FFD556',c1:'#E0980A',dust:'#FFFCEB',mist:'#FFF3B8',lf:['#2F6B3A','#4E9145','#FFF8EA'],pm:.14,beam:.5,ma:.3,fly:0},
+  ivory:{c0:'#FFFDF7',c1:'#E3DCC0',dust:'#CFA44A',mist:'#FFFFFF',lf:['#FFFFFF','#C9DDA6','#F2CF8E','#7FA65A'],pm:.28,beam:.5,ma:.3,fly:0},
+  dusk:{c0:'#1D4B55',c1:'#04121A',dust:'#F3D08A',mist:'#3C7C86',lf:[],pm:0,beam:0,ma:.22,fly:1},
+  close:{c0:'#3F7A4C',c1:'#0D2A1C',dust:'#FFF1C2',mist:'#FFE9A8',lf:['#4E9145','#A9C44F','#EBCB86','#FFF8EA'],pm:.24,beam:.6,ma:.2,fly:0}};
+for(const k in ZN)['c0','c1','dust','mist'].forEach(p=>ZN[k][p]=hex(ZN[k][p]));
+const ZK=[[0,'predawn'],[430,'predawn'],[560,'dawn'],[700,'dawn'],[800,'shade'],[990,'shade'],[1120,'haldi'],[1360,'haldi'],[1470,'ivory'],[2035,'ivory'],[2160,'dusk'],[2460,'dusk'],[2580,'close'],[99999,'close']];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),lerp=(a,b,t)=>a+(b-a)*t;
+function zoneAt(z){let i=0;while(z>=ZK[i+1][0])i++;const t=sm(clamp((z-ZK[i][0])/(ZK[i+1][0]-ZK[i][0]))),A=ZN[ZK[i][1]],B=ZN[ZK[i+1][1]];
+  return{c0:mix(A.c0,B.c0,t),c1:mix(A.c1,B.c1,t),dust:mix(A.dust,B.dust,t),mist:mix(A.mist,B.mist,t),lf:(t<.5?A:B).lf,pm:lerp(A.pm,B.pm,t),beam:lerp(A.beam,B.beam,t),ma:lerp(A.ma,B.ma,t),fly:lerp(A.fly,B.fly,t)}}
+
+/* ================= layers and timeline ================= */
+const LEAD=1.6;
+const world=$('#world'),bg=$('#bg'),air=$('#air'),mist=$('#mist'),stage=$('#stage');
+const layers=$$('.L').map(el=>{const ds=el.dataset,own=el.classList.contains('a')?[el]:[];
+  return{el,x:+(ds.x||0),y:+(ds.y||0),z:+ds.z,w:+(ds.w||0),h:+(ds.h||0),base:el.style.opacity===''?1:+el.style.opacity,
+    far:(ds.far||'90,200').split(',').map(Number),near:(ds.near||'-22,-80').split(',').map(Number),
+    t0:ds.st?ARR[ds.st]-LEAD:+(ds.t0||0),op:-1,on:null,
+    items:own.concat($$('.a',el)).map(a=>({a,t0:+(a.dataset.in||0),dur:+(a.dataset.dur||1.3),ease:EASE[a.dataset.ease||'out'],rv:a.classList.contains('rv'),last:-1}))}});
+const cover=$('#cover'),spacer=$('#spacer'),hud=$('#hud'),fill=$('#fill'),track=$('#track');
+let tau=0,playing=false,lastSet=0,lastNow=0,W=0,H=0,u=4,capture=false,zoneKey='',cur={cz:0,cx:0,cy:0,zone:zoneAt(0)};
+
+const chapters=[[0,'Invitation'],[ARR.dates,'Save the dates'],[ARR.haldi,'Haldi and Madua'],[ARR.wed,'Holy Matrimony'],[ARR.rec,'The Reception'],[ARR.end,'Summary']];
+const dots=chapters.map(([t,name])=>{const b=document.createElement('button');b.type='button';b.style.left=(t/D*100)+'%';b.setAttribute('aria-label','Go to '+name);b.title=name;
+  b.addEventListener('click',e=>{e.stopPropagation();seekTo(t?t+1.5:0)});track.appendChild(b);return{b,t}});
+
+function layout(){
+  W=innerWidth;H=innerHeight;u=Math.min(W,H*.6)/100;
+  root.style.setProperty('--u',u+'px');root.style.setProperty('--vh',H+'px');
+  stage.style.perspective=(P*u)+'px';
+  spacer.style.height=(D*PPS+H)+'px';
+  for(const L of layers){if(L.w){L.el.style.width=(L.w*u)+'px';L.el.style.height=(L.h*u)+'px'}
+    L.el.style.transform=`translate3d(calc(-50% + ${f(L.x*u)}px),calc(-50% + ${f(L.y*u)}px),${f(-L.z*u)}px)`}
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!playing)scrollTo(0,tau*PPS);
+}
+function render(clock){
+  const cz=camZ(tau),ramp=sm(clamp((tau-1.6)/3)),cx=2.6*Math.sin(tau*.21)*ramp,cy=1.5*Math.sin(tau*.17+1.3)*ramp;
+  world.style.transform=`translate3d(${f(-cx*u)}px,${f(-cy*u)}px,${f(cz*u)}px)`;
+  const zn=zoneAt(cz),key=zn.c0+'|'+zn.c1;
+  if(key!==zoneKey){zoneKey=key;bg.style.background=`radial-gradient(120% 85% at 50% 40%,rgb(${zn.c0}),rgb(${zn.c1}))`;mist.style.setProperty('--mist',zn.mist.join(' '))}
+  air.style.opacity=zn.beam.toFixed(3);air.style.transform=`translate3d(${f(-cx*u*.7)}px,0,0) rotate(${f(1.3*Math.sin(tau*.11))}deg)`;mist.style.opacity=zn.ma.toFixed(3);
+  for(const L of layers){
+    const d=L.z-cz,o=L.base*sm(clamp((L.far[1]-d)/(L.far[1]-L.far[0])))*sm(clamp((d-L.near[1])/(L.near[0]-L.near[1]))),on=o>.004;
+    if(on!==L.on){L.on=on;L.el.classList.toggle('on',on)}
+    if(!on)continue;
+    if(Math.abs(o-L.op)>.002){L.op=o;L.el.style.opacity=o.toFixed(3)}
+    const t=tau-L.t0;
+    for(const it of L.items){const k=it.ease(clamp((t-it.t0)/it.dur));if(k!==it.last){it.last=k;it.a.style.setProperty('--k',k.toFixed(4));if(it.rv)it.a.classList.toggle('done',k>=1)}}
+  }
+  cover.style.visibility=tau>2?'hidden':'visible';
+  fill.style.width=(tau/D*100)+'%';
+  for(const dt of dots)dt.b.classList.toggle('done',tau>=dt.t-.01);
+  cur={cz,cx,cy,zone:zn};
+  drawFx(clock);
+}
+const bgm=$('#bgm'),snd=$('#snd');let soundOn=true;
+/* A browser only lets a page make sound once the viewer has touched it. If the music is refused, the film still plays
+   and a small "Tap for music" button shows; the first tap, click or key then starts the music in step with the picture. */
+let locked=false,freed=-1e9;const tap=$('#tap'),waiting=()=>locked||performance.now()-freed<700;   /* the tap that frees the music must not also pause the film */
+function setLocked(v){if(v!==locked){locked=v;tap.hidden=!v;if(!v)freed=performance.now()}}
+function syncAudio(force){
+  if(!bgm||capture)return;
+  if(playing&&soundOn){
+    if(force||Math.abs(bgm.currentTime-tau)>.35){try{bgm.currentTime=tau}catch(e){}}
+    if(bgm.paused){const p=bgm.play();if(p&&p.then)p.then(()=>setLocked(false),e=>{if(e&&e.name==='NotAllowedError')setLocked(true)})}
+  }else{if(!bgm.paused)bgm.pause();setLocked(false)}
+}
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.classList.toggle('off',!soundOn);snd.setAttribute('aria-pressed',soundOn);syncAudio(true)});
+function setPlaying(p){playing=p;hud.classList.toggle('playing',p);if(p)lastSet=scrollY;syncAudio(true)}
+function seekTo(t,play){tau=clamp(t,0,D);scrollTo(0,tau*PPS);lastSet=scrollY;if(play!==undefined)setPlaying(play);else syncAudio(true)}
+function loop(now){
+  const dt=Math.min(.1,(now-lastNow)/1000||0);lastNow=now;
+  if(!capture){
+    if(playing){
+      if(Math.abs(scrollY-lastSet)>6){setPlaying(false);tau=clamp(scrollY/PPS,0,D)}
+      else{tau=Math.min(D,tau+dt);scrollTo(0,tau*PPS);lastSet=scrollY;if(tau>=D)setPlaying(false);else syncAudio()}
+    }else tau=clamp(scrollY/PPS,0,D);
+    render(now/1000);
+  }
+  requestAnimationFrame(loop);
+}
+$('#open').addEventListener('click',()=>{seekTo(Math.max(tau,.6),true)});
+$('#replay').addEventListener('click',()=>{seekTo(.6,true)});
+$('#pp').addEventListener('click',()=>{if(playing)setPlaying(false);else{if(tau>=D-.05)seekTo(.6);setPlaying(true)}});
+track.addEventListener('click',e=>{const r=track.getBoundingClientRect();seekTo((e.clientX-r.left)/r.width*D)});
+/* a touch or the wheel hands the film over to the finger; while the music is still waiting for its first tap, only a drag does */
+['wheel','touchstart','touchmove'].forEach(ev=>addEventListener(ev,e=>{if(waiting()?ev==='touchstart':ev==='touchmove')return;if(playing&&!hud.contains(e.target)&&!e.target.closest('.btn'))setPlaying(false)},{passive:true}));
+['click','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(locked&&playing)syncAudio(true)},true));
+addEventListener('keydown',e=>{
+  if(e.target.closest('button'))return;
+  if(e.key===' '){e.preventDefault();$('#pp').click()}
+  else if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)&&playing)setPlaying(false);
+});
+addEventListener('resize',layout);
+
+/* ================= pollen, drifting leaves and fireflies in the same 3D space (pure functions of camera and clock) ================= */
+const cv=$('#fx'),ctx=cv.getContext('2d');
+const h=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+const NP=170,NF=54,RNG=520;
+function motes(c){
+  const{cz,cx,cy,zone}=cur,nl=zone.lf.length?Math.round(NP*zone.pm):0;
+  for(let i=0;i<NP;i++){
+    const d=(((h(i,3)*RNG-cz)%RNG)+RNG)%RNG-105,s=P/(P+d);
+    const leaf=i<nl,px=(h(i,1)-.5)*320+Math.sin(c*.4+i)*(leaf?8:3),py=leaf?((h(i,2)*240+c*(4+5*h(i,5)))%240)-120:(h(i,2)-.5)*240+Math.sin(c*.3+i*1.7)*4;
+    const sx=W/2+(px-cx)*s*u,sy=H/2+(py-cy)*s*u;
+    if(sx<-40||sx>W+40||sy<-40||sy>H+40)continue;
+    const al=sm(clamp((410-d)/160))*sm(clamp((d+103)/45))*clamp(1.7-s*.55,.22,1);
+    if(leaf){
+      const sz=u*1.7*s*(.7+.6*h(i,4));ctx.save();ctx.globalAlpha=al*.85;ctx.translate(sx,sy);ctx.rotate(c*(.4+.6*h(i,4))+i);ctx.scale(1,.4+.5*Math.abs(Math.sin(c*1.1+i)));
+      ctx.fillStyle=zone.lf[i%zone.lf.length];ctx.beginPath();ctx.moveTo(-sz,0);ctx.quadraticCurveTo(0,-sz*.8,sz,0);ctx.quadraticCurveTo(0,sz*.8,-sz,0);ctx.fill();ctx.restore();
+    }else{
+      ctx.globalAlpha=al*(.3+.5*h(i,6))*(.7+.3*Math.sin(c*1.1+i));ctx.fillStyle=`rgb(${zone.dust})`;ctx.beginPath();ctx.arc(sx,sy,u*.3*s*(.6+h(i,4)),0,6.2832);ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
+function fireflies(c){
+  const{cz,cx,cy,zone}=cur;if(zone.fly<.01)return;
+  for(let i=0;i<NF;i++){
+    const d=(((h(i,13)*RNG-cz)%RNG)+RNG)%RNG-105,s=P/(P+d);
+    const px=(h(i,11)-.5)*300+Math.sin(c*.55+i*2.1)*10+Math.sin(c*.23+i)*6,py=(h(i,12)-.5)*210+Math.cos(c*.47+i*1.3)*8;
+    const sx=W/2+(px-cx)*s*u,sy=H/2+(py-cy)*s*u;
+    if(sx<-40||sx>W+40||sy<-40||sy>H+40)continue;
+    const pulse=Math.pow(.5+.5*Math.sin(c*(1.1+h(i,14))+i*4.1),2),al=sm(clamp((410-d)/160))*sm(clamp((d+103)/45))*zone.fly*(.2+.8*pulse),r=u*Math.min(s,1.6)*(.5+.3*h(i,15));
+    ctx.fillStyle='#E4F06A';ctx.globalAlpha=al*.13;ctx.beginPath();ctx.arc(sx,sy,r*4.6,0,6.2832);ctx.fill();
+    ctx.globalAlpha=al*.3;ctx.beginPath();ctx.arc(sx,sy,r*2.2,0,6.2832);ctx.fill();
+    ctx.fillStyle='#FCFFD6';ctx.globalAlpha=al;ctx.beginPath();ctx.arc(sx,sy,r*.8,0,6.2832);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawFx(c){
+  ctx.clearRect(0,0,W,H);
+  if(reduce&&!capture)return;
+  motes(c);
+  fireflies(c);
+}
+
+/* ================= frame-by-frame export hook ================= */
+window.__invite={duration:D,arrive:ARR,
+  capture(){capture=true;playing=false;if(!bgm.paused)bgm.pause();root.classList.add('cap');layout()},
+  seek(t){tau=clamp(t,0,D);render(t);for(const a of document.getAnimations()){a.pause();a.currentTime=t*1000}}};
+
+layout();
+requestAnimationFrame(loop);
+
+/* ================= starts by itself, a moment after the page opens ================= */
+function autostart(){
+  if(capture||playing||tau>.5)return;
+  if(document.hidden){document.addEventListener('visibilitychange',autostart,{once:true});return}
+  seekTo(Math.max(tau,.6),true);
+}
+if(!reduce)setTimeout(autostart,1200);
+})();
+</script>
+</body>
+</html>
